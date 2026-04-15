@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Comprehensive user profile data including preferences and settings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "dob": { "type": "string", "format": "date" },
+        "bio": { "type": "string" },
+        "skills": { "type": "string" },
+        "hobbies": { "type": "string" },
+        "personality": { "type": "string", "enum": ["FUTURE_SELF", "STRICT_MENTOR", "ZEN_MASTER", "TECH_BILLIONAIRE"] },
+        "voicePreference": { "type": "string" },
+        "avatarUrl": { "type": "string", "format": "uri" },
+        "privacySettings": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "personality"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "A single message in a conversation thread.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "mode": { "type": "string" },
+        "decisionTree": { "type": "object" },
+        "emotions": { "type": "object" }
+      },
+      "required": ["role", "content", "timestamp"]
+    },
+    "Goal": {
+      "title": "User Goal",
+      "description": "A specific objective the user wants to achieve.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "deadline": { "type": "string", "format": "date" },
+        "category": { "type": "string" }
+      },
+      "required": ["text", "completed"]
+    },
+    "Habit": {
+      "title": "Habit Tracker",
+      "description": "A recurring activity the user wants to track.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "streak": { "type": "number" },
+        "lastCompleted": { "type": "string", "format": "date" },
+        "frequency": { "type": "string" }
+      },
+      "required": ["text", "streak"]
+    },
+    "Task": {
+      "title": "Daily Task",
+      "description": "A task suggested by AI or created by user.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dueDate": { "type": "string", "format": "date" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] }
+      },
+      "required": ["text", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Root user document"
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat history for the user"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User goals"
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "User habits"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User tasks"
+    }
+  }
+}
